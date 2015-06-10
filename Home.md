@@ -1,3 +1,13 @@
+###### Table of contents
+[1. Overview](wiki/Home/#1-overview)  
+[2. Requirements](wiki/Home/#2-requirements)  
+[3. Installation](wiki/Home/#3-installation)  
+[4. Transform Cuda](wiki/Home/#4-transform-cuda)  
+[5. Extract PSF Planes](wiki/Home/#5-extract-psf-planes)  
+[6. Deconvolve Cuda](wiki/Home/#6-deconvolve-cuda)  
+[7. Deconvolve Cuda (Advanced)](wiki/Home/#7-deconvolve-cuda-advanced)  
+[8. Deconvolve Cuda (Interactive)](wiki/Home/#8-deconvolve-cuda-interactive)  
+
 # 1. Overview
 
 The Cuda-based SPIM Reconstruction plugin uses CUDA for GPU-based multi-view deconvolution of SPIM data. The key idea is to process planes orthogonal to the rotation axis independantly, which reduces memory requirements, so that the entire deconvolution fits into GPU memory. This requires, that
@@ -108,7 +118,7 @@ This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the res
 
 
 
-#Deconvolve Cuda (Advanced)
+# 7. Deconvolve Cuda (Advanced)
 
 [[images/DeconvolveCudaAdvanced.png|align=center]]
 
@@ -130,7 +140,7 @@ This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the res
 
 
 
-# Deconvolve Cuda (Interactive)
+# 8. Deconvolve Cuda (Interactive)
 
 [[images/DeconvolveCudaInteractive_1.png|align=center]]
 
