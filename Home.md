@@ -78,9 +78,7 @@ This plugin uses CUDA to apply the transformation matrices (obtained by the Bead
 
 # 5. Extract PSF Planes
 
-\begin{center}
-\includegraphics[scale=0.4]{ExtractPSFPlanes.png}
-\end{center}
+[[images/ExtractPSFPlanes.png|align=center]]
 
 This plugin uses Stephan Preibisch's Multi-view deconvolution Fiji plugin to obtain the PSFs for each view and then extracts the middle plane. It creates an output folder called 'psfs' within the specified SPIM directory. In the PSF directory, it saves one PSF plane per view, in raw 32-bit format (Intel byte order), and a file called 'dims.txt' specifying the spatial extent (width and height) of the PSF planes.
 
@@ -96,9 +94,7 @@ This plugin uses Stephan Preibisch's Multi-view deconvolution Fiji plugin to obt
 
 # 6. Deconvolve Cuda
 
-\begin{center}
-\includegraphics[scale=0.4]{DeconvolveCuda.png}
-\end{center}
+[[images/DeconvolveCuda.png|align=center]]
 
 This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the result as raw 16-bit data. In contrast to the advanced version (see below), it searches itself for all files to be processed by scanning the folder structure of the SPIM directory. It requires that **Transform Cuda** has been executed before.
 
@@ -114,9 +110,7 @@ This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the res
 
 #Deconvolve Cuda (Advanced)
 
-\begin{center}
-\includegraphics[scale=0.4]{DeconvolveCudaAdvanced.eps}
-\end{center}
+[[images/DeconvolveCudaAdvanced.eps|align=center]]
 
 This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the result as raw 16-bit data. This is the 'advanced' version which allows to specify all required files explicitly.
 
@@ -138,9 +132,7 @@ This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the res
 
 # Deconvolve Cuda (Interactive)
 
-\begin{center}
-\includegraphics[scale=0.4]{DeconvolveCudaInteractive_1.png}
-\end{center}
+[[images/DeconvolveCudaInteractive_1.png|align=center]]
 
 This plugin allows to perform deconvolution interactively to estimate the number of iterations needed, by processing single planes and displaying the result immediately.
 
@@ -150,9 +142,7 @@ This plugin allows to perform deconvolution interactively to estimate the number
 | PSF Folder            | The directory containing the PSFs (i.e. the output folder of the **Extract PSF Planes** plugin).
 | Iteration type        | The type of iteration. See <http://fiji.sc/Multi-View\_Deconvolution> for details.
 
-\begin{center}
-\includegraphics[scale=0.4]{DeconvolveCudaInteractive.eps}
-\end{center}
+[[images/DeconvolveCudaInteractive.eps|align=center]]
 
 It then shows a preview image with a dialog that contains sliders for the current plane (which is processed and displayed) and the number of iterations. As the user moves these sliders, the deconvolution result gets immediately calculated and the preview image is updated.
 In fact, the preview window displays a stack, whose first slice is the deconvolution result and whose other slides are the raw data from all used views.
