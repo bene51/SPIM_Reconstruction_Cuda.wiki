@@ -110,7 +110,7 @@ This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the res
 
 #Deconvolve Cuda (Advanced)
 
-[[images/DeconvolveCudaAdvanced.eps|align=center]]
+[[images/DeconvolveCudaAdvanced.png|align=center]]
 
 This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the result as raw 16-bit data. This is the 'advanced' version which allows to specify all required files explicitly.
 
@@ -142,7 +142,7 @@ This plugin allows to perform deconvolution interactively to estimate the number
 | PSF Folder            | The directory containing the PSFs (i.e. the output folder of the **Extract PSF Planes** plugin).
 | Iteration type        | The type of iteration. See <http://fiji.sc/Multi-View\_Deconvolution> for details.
 
-[[images/DeconvolveCudaInteractive.eps|align=center]]
+[[images/DeconvolveCudaInteractive.png|align=center]]
 
 It then shows a preview image with a dialog that contains sliders for the current plane (which is processed and displayed) and the number of iterations. As the user moves these sliders, the deconvolution result gets immediately calculated and the preview image is updated.
 In fact, the preview window displays a stack, whose first slice is the deconvolution result and whose other slides are the raw data from all used views.
