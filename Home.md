@@ -1,6 +1,6 @@
 # 1. Overview
 
-The Cuda-based SPIM Reconstruction plugin uses CUDA for GPU-based multi-view deconvolution of SPIM data. The key idea is to process planes orthogonal to the rotation axis independantly, which reduces memory requirements, so that the entire deconvolution fits into GPU memory. This requires, that
+The Cuda-based SPIM Reconstruction plugin uses CUDA for GPU-based multi-view deconvolution of SPIM data. The key idea is to process planes orthogonal to the rotation axis independently, which reduces memory requirements, so that the entire deconvolution fits into GPU memory. This requires, that
 
 * Multi-view data is registered.
 * PSFs are available, also as planes orthogonal to the rotation axis.
@@ -61,7 +61,7 @@ assuming the Fiji installation directory FIJI\_INSTALL\_DIR:
 
 [[images/TransformCuda.png|align=center]]
 
-This plugin uses CUDA to apply the transformation matrices (obtained by the Bead-based registration plugin) to the original data. It creates an 'output' folder within the specified SPIM directory. In that folder, aligned data are saved in 16-bit raw format (Intel byte order), together with a file 'dims.txt' specifying width, height and depth of the output stacks. Also, a folder 'masks' within the output folder is created containing the weights needed for the deconvolution.
+This plugin uses CUDA to apply the transformation matrices (obtained by the Bead-based registration plugin) to the original data. It creates an 'output' folder within the specified SPIM directory. In that folder, aligned data are saved in 8-bit or 16-bit raw format (depending on the bit depth of the input images, Intel byte order), together with a file 'dims.txt' specifying width, height and depth of the output stacks. Also, a folder 'masks' within the output folder is created containing the weights needed for the deconvolution. Weights are saved as a single plane per view in raw 32-bit floating point format.
 
 | Parameters            | Description |
 ------------------------|--------------
@@ -96,7 +96,7 @@ This plugin uses Stephan Preibisch's Multi-view deconvolution Fiji plugin to obt
 
 [[images/DeconvolveCuda.png|align=center]]
 
-This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the result as raw 16-bit data. In contrast to the advanced version (see below), it searches itself for all files to be processed by scanning the folder structure of the SPIM directory. It requires that **Transform Cuda** has been executed before.
+This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the result as 8-bit or 16-bit raw data (depending on the bit depth of the input images). In contrast to the advanced version (see below), it searches itself for all files to be processed by scanning the folder structure of the SPIM directory. It requires that **Transform Cuda** has been executed before.
 
 | Parameters            | Description |
 ------------------------|--------------
@@ -112,14 +112,14 @@ This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the res
 
 [[images/DeconvolveCudaAdvanced.png|align=center]]
 
-This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the result as raw 16-bit data. This is the 'advanced' version which allows to specify all required files explicitly.
+This plugin uses CUDA to deconvolve multi-view data plane-wise. It saves the result as 8-bit or 16-bit raw data, depending on the bit depth of the input images. This is the 'advanced' version which allows to specify all required files explicitly.
 
 | Parameters            | Description |
 ------------------------|--------------
-| data view X           | The acquired data for each view, resliced and saved as planes orthogonal to the rotation axis, as raw unsigned 16-bit data (Intel byte order).
-| weight view X         | The weights for each view, which define how much each view contributes to the deconvolution. Saved as a single plane in raw unsigned 16-bit format.
+| data view X           | The acquired data for each view, resliced and saved as planes orthogonal to the rotation axis, as raw unsigned 8- or 16-bit data (Intel byte order).
+| weight view X         | The weights for each view, which define how much each view contributes to the deconvolution. These can be generated automatically in the 'Transform Cuda' plugin, which saves them as a single plane per view in raw 32-bit floating point format.
 | kernel view X         | The kernel (PSF) for each view, as 32-bit raw data.
-| output file           | The path to the output file. The output will be saved in raw unsigned 16-bit format.
+| output file           | The path to the output file. The output will be saved in raw unsigned 8- or 16-bit format.
 | width                 | The width of the input data.
 | height                | The height of the input data.
 | depth                 | The depth of the input data.
